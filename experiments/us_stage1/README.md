@@ -23,6 +23,7 @@ flowchart LR
 | `run_all.sh` | 학습·생성·기준 모델·재현 점검 일괄 실행 |
 | `evaluate.py` | 채점, 시드 평균 vs FHS 비교, 신뢰구간, 판정, 요약 생성 |
 | `calibrate.py` | 2단계 단순 보정(고정형·갱신형)을 ScenarioFlow 시드와 FHS에 같은 방식으로 적용 후 재판정 |
+| `center_shift.py` | 중심 보정(탐색적, 사전 등록 밖): 시나리오를 과거 치우침만큼 평행 이동한 뒤 재판정 |
 | `figures.py` | 결과 문서 그림: VaR 시계열, 하위 구간별 점수 차이 |
 | `diagnostics.py` | 사후 진단(사전 등록 밖): 시나리오 분포의 중심·폭, PIT. 판정에 쓰지 않음 |
 | `fan_chart.py` | 결과 문서 그림: 평가 시점 두 곳의 30거래일 팬 차트. 매일 경로를 따로 생성(채점과 같은 모델, 난수만 다름) |
@@ -43,6 +44,7 @@ PY=third_party/ScenarioFlow/.venv/bin/python
 $PY experiments/us_stage1/evaluate.py --period B10   # 테스트 구간 (주 평가)
 $PY experiments/us_stage1/evaluate.py --period A10   # 검증 구간 (평온기 비교)
 $PY experiments/us_stage1/calibrate.py               # 2단계 단순 보정 (A10·B10 시나리오 필요)
+$PY experiments/us_stage1/center_shift.py            # 중심 보정 (탐색적)
 $PY experiments/us_stage1/diagnostics.py --period B10  # 사후 진단: 분포 중심·폭
 $PY experiments/us_stage1/figures.py                 # 결과 문서 그림 (evaluate.py 다음)
 $PY experiments/us_stage1/fan_chart.py               # 팬 차트 (CPU 수 분)
@@ -69,6 +71,7 @@ $PY experiments/us_stage1/fan_chart.py               # 팬 차트 (CPU 수 분)
 | `runs/us_stage1/fan/` | 팬 차트용 매일 경로 | 제외 |
 | `results/us_stage1/<구간>/` | `summary.md`, `model_scores.csv`, `comparisons.csv`, `diagnostics.csv` | 포함 |
 | `results/us_stage1/calibration/` | 2단계 단순 보정 요약과 표 | 포함 |
+| `results/us_stage1/center/` | 중심 보정(탐색적) 요약과 표 | 포함 |
 | `docs/figures/` | 결과 문서 그림 | 포함 |
 
 소요 시간은 [원본 대비 변경점과 규칙](../../docs/adaptation_rules.md) 4절 참고.
