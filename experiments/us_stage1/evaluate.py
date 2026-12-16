@@ -221,7 +221,7 @@ def main() -> None:
                     r = compare(scores, members, (p.name, h, a))
                     comp_rows.append({"group": gname, "portfolio": p.name, "horizon": h, "alpha": a,
                                       "subset": "전체", **r})
-        for sname, (start, end) in list(SUBPERIODS.items()) + [("예측 시점 VIX ≥ 25", (None, None))]:
+        for sname, (start, end) in list(SUBPERIODS.items()) + [("평가 시점 VIX ≥ 25", (None, None))]:
             mask = (vix0 >= 25.0) if start is None else np.asarray((dates >= start) & (dates <= end))
             if mask.sum() < 4:
                 continue
@@ -275,7 +275,7 @@ def main() -> None:
             go = verdict != "ScenarioFlow 우위" or trigger
             lines.append(f"- 2단계(보정·꼬리 학습) 진행: {'예' if go else '아니오'}")
 
-    lines += ["", "## 보조: 하위 구간 (예측 시점 기준, 주 지표의 FHS 대비 차이)", "",
+    lines += ["", "## 보조: 하위 구간 (평가 시점 기준, 주 지표의 FHS 대비 차이)", "",
               "| 비교 | 하위 구간 | 시점 수 | 평균 차이 | 95% 신뢰구간 |", "|---|---|---|---|---|"]
     sub = comp_df[comp_df.subset != "전체"]
     for _, r in sub.iterrows():

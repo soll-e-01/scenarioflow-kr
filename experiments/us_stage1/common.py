@@ -31,7 +31,7 @@ PRIMARY_HORIZON = 30
 N_SAMPLES = 1000
 SAMPLE_SEED = 2001
 
-# 창 시작 인덱스. 예측 시점 = 시작 + 29, 미래 구간 = 시작 + 30 ~ 시작 + 59.
+# 윈도우 시작 인덱스. 평가 시점 = 시작 + 29, 예측 기간 = 시작 + 30 ~ 시작 + 59.
 # 판정은 10거래일 간격(A10·B10). 5거래일 간격(A5·B5)은 먼저 만든 기준 모델 경로용이며,
 # 10거래일 간격 창은 5거래일 간격 창의 한 칸 건너 하나와 같다.
 PERIODS = {
@@ -179,7 +179,7 @@ def bond_duration_convexity(y0: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def asset_returns(levels: np.ndarray, origin: np.ndarray, horizon: int):
-    """levels (W, ..., 14) 수평선 시점 요인 수준, origin (W, 14) 예측 시점 수준.
+    """levels (W, ..., 14) 보유기간 끝 시점 요인 수준, origin (W, 14) 평가 시점 수준.
 
     반환: 국내주식, 해외주식(헤지 없음), 헤지 손익(원금 1당), 채권 수익률.
     """
