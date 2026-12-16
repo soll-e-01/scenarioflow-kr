@@ -1,0 +1,17 @@
+# 데이터: KRX·ECOS 등 제공처 약관 때문에 git에 안 올림
+data/
+
+# 실행 산출물
+build/
+runs/
+
+# 파이썬
+__pycache__/
+*.py[cod]
+.venv/
+
+# 비밀값 (API 키)
+.env
+.env.*
+
+.DS_Store
