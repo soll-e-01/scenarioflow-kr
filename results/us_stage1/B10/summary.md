@@ -21,6 +21,7 @@
 | ScenarioFlow 시드 1001 | -2.3706 | 0.039 |
 | ScenarioFlow 시드 1002 | -2.2470 | 0.008 |
 | ScenarioFlow 시드 1003 | -2.2890 | 0.047 |
+| ScenarioFlow 공개 체크포인트 | -2.4410 | 0.039 |
 | FHS | -2.3836 | 0.085 |
 | 상태 매칭 HS | -2.4673 | 0.062 |
 | GARCH-CCC | -2.4181 | 0.078 |
@@ -40,6 +41,10 @@ ScenarioFlow(재학습 시드 3개 평균) − FHS: 평균 0.0814, 95% 신뢰구
 | ScenarioFlow(재학습 시드 평균) − FHS | 2020-02~06 | 11 | -1.1766 | [-3.1049, 0.7417] |
 | ScenarioFlow(재학습 시드 평균) − FHS | 2022년 | 25 | -0.5827 | [-1.8390, 0.3914] |
 | ScenarioFlow(재학습 시드 평균) − FHS | 평가 시점 VIX ≥ 25 | 33 | 0.4803 | [-0.0601, 0.8071] |
+| ScenarioFlow 공개 체크포인트 − FHS | 2018년 | 25 | -0.0767 | [-0.3820, 0.1249] |
+| ScenarioFlow 공개 체크포인트 − FHS | 2020-02~06 | 11 | -1.3992 | [-3.2969, 0.4725] |
+| ScenarioFlow 공개 체크포인트 − FHS | 2022년 | 25 | -0.7975 | [-2.0789, 0.1910] |
+| ScenarioFlow 공개 체크포인트 − FHS | 평가 시점 VIX ≥ 25 | 33 | 0.2165 | [-0.3327, 0.5878] |
 | 상태 매칭 HS − FHS | 2018년 | 25 | -0.1205 | [-0.4382, 0.1328] |
 | 상태 매칭 HS − FHS | 2020-02~06 | 11 | -1.1190 | [-2.1556, -0.0994] |
 | 상태 매칭 HS − FHS | 2022년 | 25 | -0.0703 | [-0.2890, 0.0553] |
@@ -178,10 +183,11 @@ ScenarioFlow(재학습 시드 3개 평균) − FHS: 평균 0.0814, 95% 신뢰구
 | ScenarioFlow 시드 1001 | 0.039 | 0.016 | 0.016 |
 | ScenarioFlow 시드 1002 | 0.008 | 0.008 | 0.000 |
 | ScenarioFlow 시드 1003 | 0.047 | 0.031 | 0.016 |
+| ScenarioFlow 공개 체크포인트 | 0.039 | 0.039 | 0.016 |
 | FHS | 0.085 | 0.054 | 0.039 |
 | 상태 매칭 HS | 0.062 | 0.047 | 0.016 |
 | GARCH-CCC | 0.078 | 0.047 | 0.031 |
 
 FZ0 정의역 밖이라 옮긴 예측 수(전체 표): 7
 
-모델별 시나리오 파일: sf_seed_1001=B10.npz, sf_seed_1002=B10.npz, sf_seed_1003=B10.npz, filtered_hs=B5.npz, historical_sim=B5.npz, garch_ccc=B5.npz
+모델별 시나리오 파일: sf_seed_1001=B10.npz, sf_seed_1002=B10.npz, sf_seed_1003=B10.npz, sf_released=B10.npz, filtered_hs=B5.npz, historical_sim=B5.npz, garch_ccc=B5.npz

@@ -21,6 +21,7 @@
 | ScenarioFlow 시드 1001 | -3.2646 | 0.022 |
 | ScenarioFlow 시드 1002 | -3.0145 | 0.000 |
 | ScenarioFlow 시드 1003 | -3.1336 | 0.000 |
+| ScenarioFlow 공개 체크포인트 | -3.1881 | 0.000 |
 | FHS | -3.0717 | 0.000 |
 | 상태 매칭 HS | -3.0397 | 0.000 |
 | GARCH-CCC | -3.0950 | 0.000 |
@@ -165,10 +166,11 @@ ScenarioFlow(재학습 시드 3개 평균) − FHS: 평균 -0.0658, 95% 신뢰�
 | ScenarioFlow 시드 1001 | 0.022 | 0.000 | 0.000 |
 | ScenarioFlow 시드 1002 | 0.000 | 0.000 | 0.000 |
 | ScenarioFlow 시드 1003 | 0.000 | 0.000 | 0.000 |
+| ScenarioFlow 공개 체크포인트 | 0.000 | 0.000 | 0.000 |
 | FHS | 0.000 | 0.000 | 0.000 |
 | 상태 매칭 HS | 0.000 | 0.000 | 0.000 |
 | GARCH-CCC | 0.000 | 0.000 | 0.000 |
 
 FZ0 정의역 밖이라 옮긴 예측 수(전체 표): 0
 
-모델별 시나리오 파일: sf_seed_1001=A10.npz, sf_seed_1002=A10.npz, sf_seed_1003=A10.npz, filtered_hs=A5.npz, historical_sim=A5.npz, garch_ccc=A5.npz
+모델별 시나리오 파일: sf_seed_1001=A10.npz, sf_seed_1002=A10.npz, sf_seed_1003=A10.npz, sf_released=A10.npz, filtered_hs=A5.npz, historical_sim=A5.npz, garch_ccc=A5.npz

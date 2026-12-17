@@ -86,6 +86,9 @@ def checkpoint_for(model: str) -> Path:
     if model.startswith("sf_seed_"):
         seed = model.removeprefix("sf_seed_")
         return RUNS / "models" / f"scenarioflow_seed_{seed}" / "stage2" / "best_model.pt"
+    if model.startswith("sf_tail"):  # 꼬리 학습: sf_tail<tag>_seed_<seed>
+        tag, seed = model.removeprefix("sf_tail").split("_seed_")
+        return RUNS / "models" / f"scenarioflow_tail{tag}_seed_{seed}" / "best_model.pt"
     raise ValueError(f"not a ScenarioFlow model: {model}")
 
 
