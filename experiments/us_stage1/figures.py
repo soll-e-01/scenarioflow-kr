@@ -49,7 +49,7 @@ RING = 2 * PX
 
 EVENTS = [("2018-02-05", "VIX 급등"), ("2020-03-16", "코로나 급락"), ("2022-06-13", "금리 급등")]
 SUBSET_LABEL = {
-    "전체": "테스트 구간 전체",
+    "전체": "시험 구간 전체",
     "2018년": "2018년",
     "2020-02~06": "2020년 2~6월",
     "2022년": "2022년",
@@ -157,7 +157,7 @@ def var_timeseries() -> dict:
         counts[title] = int(hit.sum())
         ax.scatter(end[hit], realized[hit], s=DOT, color=color, edgecolors=SURFACE, linewidths=RING, zorder=5)
         ax.set_title(title, loc="left", pad=6)
-        ax.set_title(f"VaR 선 아래로 떨어진 시점 {hit.sum()}개 / {n}", loc="right", pad=6, color=INK2, fontsize=9)
+        ax.set_title(f"VaR 위반 {hit.sum()}회 / {n}개 시점", loc="right", pad=6, color=INK2, fontsize=9)
         ax.yaxis.set_major_formatter(FuncFormatter(pct))
         ax.yaxis.set_major_locator(MultipleLocator(10))
         ax.tick_params(axis="y", pad=2)
@@ -174,7 +174,7 @@ def var_timeseries() -> dict:
 
     fig.text(0.075, 0.955, "연금형 포트폴리오의 30거래일 수익률과 5% VaR 예측", fontsize=12, color=INK, weight="bold")
     fig.text(0.075, 0.918,
-             f"테스트 구간 {n}개 시점. x축은 예측 기간(30거래일)이 끝나는 날. 목표는 {n}개 중 약 {round(n * 0.05)}개(5%)가 VaR 아래",
+             f"시험 구간 {n}개 시점. x축은 예측 기간(30거래일)이 끝나는 날. 5% VaR의 기대 위반 횟수는 약 {round(n * 0.05)}회",
              fontsize=8.5, color=INK2)
     dot_sf = Line2D([], [], marker="o", linestyle="", markersize=8 * PX, color=SF_COLOR, markeredgecolor=SURFACE, markeredgewidth=RING)
     dot_fhs = Line2D([], [], marker="o", linestyle="", markersize=8 * PX, color=FHS_COLOR, markeredgecolor=SURFACE, markeredgewidth=RING)
@@ -184,7 +184,7 @@ def var_timeseries() -> dict:
         Line2D([], [], color=FHS_COLOR, linewidth=LINE),
         (dot_sf, dot_fhs),
     ]
-    labels = ["실현 30거래일 수익률", "ScenarioFlow 5% VaR", "FHS 5% VaR", "VaR 선 아래로 떨어진 시점"]
+    labels = ["실현 30거래일 수익률", "ScenarioFlow 5% VaR", "FHS 5% VaR", "VaR 위반 시점"]
     fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.068, 0.900), ncol=4, fontsize=8.5,
                handlelength=1.8, columnspacing=1.6, labelcolor=INK2,
                handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)})
@@ -203,7 +203,7 @@ def subperiod_diff() -> dict:
     rows = comp[(comp.group == "ScenarioFlow(재학습 시드 평균)") & (comp.portfolio == C.PRIMARY_PORTFOLIO)
                 & (comp.horizon == C.PRIMARY_HORIZON) & (comp.alpha == C.PRIMARY_ALPHA)].copy()
     rows["label"] = rows["subset"].map(SUBSET_LABEL).fillna(rows["subset"])
-    order = ["테스트 구간 전체", "2018년", "2020년 2~6월", "2022년", "평가 시점 VIX 25 이상"]
+    order = ["시험 구간 전체", "2018년", "2020년 2~6월", "2022년", "평가 시점 VIX 25 이상"]
     rows = rows.set_index("label").loc[[o for o in order if o in set(rows["label"])]].reset_index()
     seeds = [json.loads(s) for s in rows["seed_means"]]
     k = len(rows)
@@ -237,12 +237,12 @@ def subperiod_diff() -> dict:
     ax.set_yticks(y, [f"{lab}  ({int(n)})" for lab, n in zip(rows["label"], rows["n"])], fontsize=9, color=INK)
     ax.tick_params(axis="y", length=0, pad=6)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _p: minus(f"{x:g}")))
-    ax.set_xlabel("FZ0 점수 차이 (ScenarioFlow − FHS), 낮을수록 ScenarioFlow가 나음", fontsize=8.5, labelpad=6)
+    ax.set_xlabel("FZ0 손실 차이 (ScenarioFlow − FHS), 낮을수록 ScenarioFlow가 나음", fontsize=8.5, labelpad=6)
     ax.text(1.03, 1.02, "평균  [95% 신뢰구간]", transform=ax.transAxes, ha="left", va="bottom", fontsize=8.5, color=INK2)
     ax.text(-0.01, 1.02, "구간 (시점 수)", transform=ax.transAxes, ha="right", va="bottom", fontsize=8.5, color=INK2)
 
     n_seeds = len(seeds[0])
-    fig.text(0.02, 0.935, "하위 구간별 꼬리위험 점수 차이: ScenarioFlow − FHS", fontsize=12, color=INK, weight="bold")
+    fig.text(0.02, 0.935, "하위 구간별 테일 리스크 손실(FZ0) 차이: ScenarioFlow − FHS", fontsize=12, color=INK, weight="bold")
     handles = [
         Line2D([], [], color=SF_COLOR, linewidth=LINE, marker="o", markersize=8 * PX * 1.14,
                markeredgecolor=SURFACE, markeredgewidth=RING),
